@@ -1,0 +1,10 @@
+Portfolio site (stand-alone project, separate from SkoolPad)
+
+1. Copy these from C:\sp-school-saas into this folder:
+   - src\app\portfolio.css            -> src\app\portfolio.css   (replace the placeholder)
+   - public\shots (whole folder)      -> public\shots
+   - public\Adebusuyi_Ayobami_CV.pdf  -> public\
+2. In a terminal in this folder:  npm install   then   npm run dev
+   Open http://localhost:3000 and check the page, images and CV button.
+3. Create an empty repo called portfolio on GitHub, then push this folder to it.
+4. In Vercel: Add New > Project > import that repo > Deploy. No environment variables are needed.
