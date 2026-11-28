@@ -45,3 +45,14 @@
 .pf-quote { border-left: 4px solid var(--accent); padding-left: 16px; margin: 0; }
 .pf-quote p { margin: 0 0 6px; font-size: 18px; }
 .pf footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+.pf-hero { display: flex; align-items: center; gap: 40px; }
+.pf-hero-text { flex: 1 1 auto; min-width: 0; }
+.pf-photo { flex: 0 0 auto; width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); }
+.pf-about { display: flex; align-items: flex-start; gap: 28px; }
+.pf-photo-about { flex: 0 0 auto; width: 200px; height: 200px; border-radius: 16px; object-fit: cover; border: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .pf-hero { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+  .pf-photo { width: 130px; height: 130px; }
+  .pf-about { flex-direction: column; gap: 16px; }
+  .pf-photo-about { width: 160px; height: 160px; }
+}

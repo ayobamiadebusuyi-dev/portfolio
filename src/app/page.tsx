@@ -37,7 +37,8 @@ export default function Page() {
       </nav>
 
       <section>
-        <div className="pf-wrap">
+        <div className="pf-wrap pf-hero">
+          <div className="pf-hero-text">
           <div className="pf-eyebrow">
             {person.title} · {person.stack}
           </div>
@@ -65,6 +66,14 @@ export default function Page() {
               </a>
             )}
           </div>
+          </div>
+          <img
+            className="pf-photo"
+            src="/photo.jpg"
+            alt={`Portrait of ${person.name}`}
+            width={640}
+            height={640}
+          />
         </div>
       </section>
 
@@ -122,7 +131,7 @@ export default function Page() {
         </div>
       </section>
 
-            <section>
+      <section>
         <div className="pf-wrap">
           <h2>Currently building</h2>
           <p className="pf-muted">
@@ -289,9 +298,18 @@ export default function Page() {
       </section>
 
       <section id="about">
-        <div className="pf-wrap">
-          <h2>About</h2>
-          <p>{about}</p>
+        <div className="pf-wrap pf-about">
+          <img
+            className="pf-photo-about"
+            src="/photo-about.jpg"
+            alt={`${person.name}, full-stack developer based in Benin City`}
+            width={640}
+            height={640}
+          />
+          <div>
+            <h2>About</h2>
+            <p>{about}</p>
+          </div>
         </div>
       </section>
 
