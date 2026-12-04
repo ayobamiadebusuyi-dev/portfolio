@@ -93,7 +93,13 @@ export const projects: Project[] = [
       "Convex sends HMAC-signed webhooks with a replay window, retries and duplicate protection. Owners only see a borrower's display name, never their email.",
     ],
     stack: "Next.js 16 · TypeScript · Convex · Clerk · n8n · Tailwind CSS · Vercel",
-    images: [],
+    images: [
+      { src: "/shots/lendloop-tools.png", caption: "Browse tools by category (sample data)" },
+      { src: "/shots/lendloop-borrow.png", caption: "Request to borrow for set dates (sample data)" },
+      { src: "/shots/lendloop-requests.png", caption: "Owners approve or decline requests (sample data)" },
+      { src: "/shots/lendloop-email.png", caption: "Owner email sent automatically by n8n" },
+      { src: "/shots/lendloop-n8n.png", caption: "n8n workflow: signature check, duplicate protection, email" },
+    ],
   },
   {
     name: "SpJAMBPrep",
