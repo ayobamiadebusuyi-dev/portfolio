@@ -4,8 +4,8 @@ export const person = {
   headline:
     "I build and run software for Nigerian businesses, from the database to real payments.",
   intro:
-    "Full-stack developer working with Next.js, TypeScript, Postgres and React Native. I have shipped a hotel management SaaS, a school platform with online fee payments, a JAMB exam app and an offline-capable retail system, and I stay after launch to fix what real staff run into.",
-  stack: "Next.js · TypeScript · Postgres · React Native",
+    "Full-stack developer working with Next.js, TypeScript, Postgres, Convex and React Native, with workflow automation in n8n. I have shipped a hotel management SaaS, a school platform with online fee payments, a JAMB exam app and an offline-capable retail system, and I stay after launch to fix what real staff run into.",
+  stack: "Next.js · TypeScript · Postgres · Convex · React Native",
   location: "Benin City, Nigeria (WAT, UTC+1)",
   status: "Open to remote software development roles",
   whatsappNumber: "2348169030070",
@@ -81,6 +81,19 @@ export const projects: Project[] = [
       { src: "/shots/lodgelite-bookings.png", caption: "Bookings and payments" },
       { src: "/shots/lodgelite-modules.png", caption: "All modules in one place" },
     ],
+  },
+  {
+    name: "LendLoop",
+    tagline: "Neighbourhood tool-lending app with signed webhooks and n8n automation",
+    link: { href: "https://lendloop-omega.vercel.app", label: "Try the live app" },
+    points: [
+      "Neighbours list tools and request to borrow them for set dates. Overlapping requests are rejected, and owners approve or decline.",
+      "Admin and user roles, and a limit on open requests per borrower, all checked on the server.",
+      "n8n automations: owners are emailed on new requests, borrowers on approval or decline, a daily workflow sends overdue reminders, and an error workflow alerts me when something fails.",
+      "Convex sends HMAC-signed webhooks with a replay window, retries and duplicate protection. Owners only see a borrower's display name, never their email.",
+    ],
+    stack: "Next.js 16 · TypeScript · Convex · Clerk · n8n · Tailwind CSS · Vercel",
+    images: [],
   },
   {
     name: "SpJAMBPrep",
@@ -171,12 +184,25 @@ export const caseStudies = [
       "Sales are queued on the device and synced when the network returns. Each queued sale carries a unique reference, and before sending it the app checks whether that sale already reached the database, so a retry can't record it twice.",
     why: "The shop keeps trading during outages and the books still add up.",
   },
+  {
+    title: "LendLoop: automation that can't be spoofed or double-sent",
+    problem:
+      "A webhook that triggers emails can be called by anyone who finds its URL, and retries can send the same email twice.",
+    decision:
+      "Convex signs every event with HMAC-SHA256 and a timestamp. n8n verifies the signature, rejects old requests and removes duplicates by event ID. Failed sends retry on a schedule, and an error workflow emails an alert.",
+    why: "Only real events from the app trigger emails, a retry never sends twice, and failures get noticed instead of silently lost.",
+    link: {
+      href: "https://github.com/ayobamiadebusuyi-dev/lendloop",
+      label: "View the code on GitHub",
+    },
+  },
 ];
 
 export const howIWork = [
   "Security and permissions are part of the first version: roles checked on the server, audit logs, and verified Paystack webhooks.",
   "I test with real staff, listen to what confuses them, and fix that first.",
   "Automated checks run on GitHub Actions, and production errors are tracked with Sentry.",
+  "Automations are built to be safe to retry: signed events, duplicate protection and error alerts.",
   "Clear written updates in English, and comfortable working across time zones.",
 ];
 
